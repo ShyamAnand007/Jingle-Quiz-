@@ -1,0 +1,9 @@
+const tree=(x,y,s)=><g key={x} transform={`translate(${x} ${y}) scale(${s})`}><path d="M0-90 30-45H16L40-8H20L50 30H-50L-20-8h-20L-16-45h-14Z" fill="#1f6b47"/>{[[-6,-50],[14,-20],[-22,8],[18,14]].map(([a,b],i)=><circle key={i} className="a-twinkle" style={{animationDelay:`${i*.25}s`}} cx={a} cy={b} r="5" fill={i%2?'#ffd36b':'#f0525a'}/>)}</g>;
+export default ()=><div aria-hidden="true">
+  <div className="aurora"/><div className="stars">{Array.from({length:40},(_,i)=><i key={i} style={{left:`${i*41%100}%`,top:`${i*23%60}%`,animationDelay:`-${i*.37}s`}}/>)}</div><i className="shoot"/><i className="shoot two"/>
+  <div className="moon"/>
+  <svg className="sleigh" viewBox="0 0 200 60" fill="currentColor"><path d="M10 25h45l8-12 6 4-6 22H18Zm2 24h55q12 0 10-12l-4 1q1 7-7 7H12Z"/>{[100,155].map(x=><g key={x}><path d={`M${x} 28h28l8-14 9 3-8 8-3 12 4 14h-4l-7-12h-18l-7 12h-4l4-14Z`}/><path d={`M${x+36} 14l-4-12m8 12 6-12`} stroke="currentColor" strokeWidth="3"/></g>)}<path d="M62 28 180 24" stroke="currentColor"/><circle cx="183" cy="20" r="3" fill="#f0525a"/></svg>
+  <svg className="scenery" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><path d="M0 250Q250 130 560 260T1200 220V400H0Z" fill="#cfe0f5"/>
+    <g className="smoke" fill="#fff">{[0,1,2,3].map(i=><circle key={i} cx="650" cy="128" r="10" style={{animationDelay:`${i}s`}}/>)}</g><path d="M638 215v-80h24v90Z" fill="#6d2c25"/><path d="M510 290v-80l90-65 90 65v80Z" fill="#8a3b32"/><path d="m495 215 105-80 105 80" fill="none" stroke="#fff" strokeWidth="18" strokeLinecap="round"/>{[535,635].map(x=><rect key={x} className="a-twinkle" x={x} y="220" width="30" height="30" fill="#ffd36b"/>)}<rect x="583" y="240" width="34" height="50" fill="#3b1d16"/>
+    {[[130,270,1.3],[260,300,.8],[400,290,1],[800,285,1.1],[940,300,.75],[1070,265,1.4]].map(a=>tree(...a))}<path d="M0 330Q300 270 650 340T1200 310V400H0Z" fill="#fff"/></svg>
+</div>;
